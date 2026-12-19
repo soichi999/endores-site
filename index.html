@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>endores｜成長するカフェ</title>
+<meta name="description" content="慶應義塾大学 湘南藤沢キャンパス（SFC）のカフェ endores の公式サイト。学生スタッフが自家焙煎した豆で淹れるコーヒーをお届けします。">
+<meta property="og:title" content="endores｜成長するカフェ">
+<meta property="og:description" content="慶應義塾大学 湘南藤沢キャンパスのカフェ endores の公式サイト。">
+<meta property="og:image" content="img/logo_full.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#216B4A;      /* BrandGreen700 */
+    --green-dark:#123D2A;
+    --sand:#F5F0E8;       /* Sand100 */
+    --sand-2:#EAE2D4;
+    --honey:#F0B429;      /* Honey400：CTAだけに使う */
+    --ink:#1F2A24;
+    --muted:#5E6A62;
+    --line:#D9D0C0;
+    --w:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--sand);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+
+  /* ヘッダー */
+  header{position:sticky;top:0;z-index:10;background:rgba(245,240,232,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  header .brand img{height:20px;width:auto}
+  nav{display:flex;gap:28px;font-size:14px;font-weight:500}
+  nav a{text-decoration:none;color:var(--green)}
+  nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+  /* ヒーロー */
+  .hero{padding:96px 0 104px;text-align:center}
+  .hero img{width:min(380px,72vw);height:auto;margin:0 auto}
+  .hero p{margin-top:48px;font-size:17px;color:var(--muted);letter-spacing:.04em}
+
+  /* 見出し */
+  section{padding:96px 0}
+  .eyebrow{font-size:12px;letter-spacing:.24em;color:var(--green);font-weight:700;text-transform:uppercase}
+  h2{font-size:30px;font-weight:700;margin-top:8px;letter-spacing:.04em;color:var(--green-dark)}
+  .lead{margin-top:20px;max-width:620px;color:var(--muted)}
+
+  /* お店について */
+  .about{background:#fff}
+  .about .grid{display:grid;grid-template-columns:1fr 1.618fr;gap:64px;align-items:center}
+  .about .grid img{border-radius:6px}
+  .points{margin-top:36px;display:grid;gap:20px}
+  .points div{border-top:1px solid var(--line);padding-top:16px}
+  .points b{display:block;color:var(--green);font-size:15px}
+  .points span{font-size:14px;color:var(--muted)}
+
+  /* メニュー */
+  .menu-grid{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .item .ph{aspect-ratio:1/1;overflow:hidden;border-radius:6px;background:var(--sand-2)}
+  .item .ph img{width:100%;height:100%;object-fit:cover}
+  .item h3{margin-top:14px;font-size:16px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+  .item h3 .price{font-weight:500;color:var(--green)}
+  .item .en{font-size:11px;letter-spacing:.08em;color:var(--muted)}
+  .item p{margin-top:6px;font-size:13px;line-height:1.7;color:var(--muted)}
+  .tag{display:inline-block;margin-top:8px;font-size:11px;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:1px 10px}
+  .menu-sub{margin-top:72px;font-size:18px;font-weight:700;color:var(--green-dark)}
+  .note{margin-top:32px;font-size:12px;color:var(--muted)}
+
+  /* 営業案内 */
+  .info{background:var(--green);color:var(--sand)}
+  .info .eyebrow{color:var(--honey)}
+  .info h2{color:#fff}
+  .info dl{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .info dl div{padding:24px 28px 24px 0;border-top:1px solid rgba(245,240,232,.3)}
+  .info dt{display:flex;align-items:center;gap:10px;font-size:13px;opacity:.8}
+  .info dt svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+  .info dd{margin-top:8px;font-size:20px;font-weight:700;color:#fff}
+  .info dd small{display:block;font-size:13px;font-weight:400;opacity:.8;margin-top:4px}
+
+  /* アプリ */
+  .app .box{display:grid;grid-template-columns:1.618fr 1fr;gap:56px;align-items:center;background:#fff;border-radius:10px;padding:56px}
+  .app ul{list-style:none;margin-top:28px;display:grid;gap:14px}
+  .app li{display:flex;gap:14px;align-items:flex-start;font-size:15px}
+  .app li svg{flex:none;width:22px;height:22px;stroke:var(--green);fill:none;stroke-width:1.6;margin-top:3px}
+  .app .mark{display:flex;justify-content:center}
+  .app .mark img{width:220px;height:auto}
+  .soon{margin-top:24px;font-size:13px;color:var(--muted)}
+
+  /* CTA（蜜色はここだけ） */
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:36px;background:var(--honey);color:var(--green-dark);font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px;box-shadow:3px 3px 0 var(--green-dark)}
+  .cta:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--green-dark)}
+  .cta svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .follow{text-align:center}
+  .follow .lead{margin-left:auto;margin-right:auto}
+
+  footer{background:var(--green-dark);color:var(--sand);padding:56px 0 40px;font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  footer img{height:18px;width:auto}
+  footer .links{display:flex;gap:20px;flex-wrap:wrap}
+  footer .links a{text-decoration:none;opacity:.85}
+  footer .links a:hover{opacity:1;text-decoration:underline}
+  footer small{display:block;margin-top:14px;opacity:.6}
+
+  @media (max-width:860px){
+    nav{display:none}
+    section{padding:72px 0}
+    .about .grid,.app .box{grid-template-columns:1fr;gap:36px}
+    .app .box{padding:36px 24px}
+    .app .mark{order:-1}
+    .app .mark img{width:160px}
+    .menu-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+    .item h3{flex-direction:column;gap:0;font-size:15px}
+    .item h3 .price{font-size:14px}
+    .info dl{grid-template-columns:1fr}
+    h2{font-size:24px}
+    .hero{padding:72px 0 80px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="endores トップ"><img src="img/wordmark.png" alt="endores"></a>
+    <nav>
+      <a href="#about">お店について</a>
+      <a href="#menu">メニュー</a>
+      <a href="#info">営業案内</a>
+      <a href="#app">アプリ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero wrap">
+    <img src="img/logo_full.png" alt="成長するカフェ endores">
+    <p>SFCで、学生がつくるコーヒーを。</p>
+  </div>
+
+  <section class="about" id="about">
+    <div class="wrap grid">
+      <img src="img/today_coffee.jpg" alt="ハンドドリップで淹れるコーヒー">
+      <div>
+        <div class="eyebrow">About</div>
+        <h2>成長するカフェ</h2>
+        <p class="lead">endores は、慶應義塾大学 湘南藤沢キャンパス（SFC）にあるカフェです。学生スタッフが自分たちで豆を焙煎し、一杯ずつ淹れています。</p>
+        <div class="points">
+          <div><b>自家焙煎</b><span>看板の「SFCブレンド」は、学生スタッフが焙煎した豆を使っています。</span></div>
+          <div><b>学生がつくる</b><span>メニュー・お店づくり・アプリまで、学生の手で少しずつ育てています。</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="eyebrow">Menu</div>
+      <h2>メニュー</h2>
+
+      <div class="menu-grid">
+        <div class="item">
+          <div class="ph"><img src="img/sfc_blend.jpg" alt="SFCブレンド" loading="lazy"></div>
+          <h3>SFCブレンド<span class="price">¥280</span></h3>
+          <div class="en">SFC BLEND ／ HOT・ICE</div>
+          <p>endoresの看板ブレンド。すっきりとした後味とほどよいコク。</p>
+        </div>
+        <div class="item">
+          <div class="ph"><img src="img/milk_brew.jpg" alt="ミルクブリュー" loading="lazy"></div>
+          <h3>ミルクブリュー<span class="price">¥350</span></h3>
+          <div class="en">MILK BREW ／ ICE</div>
+          <p>コールドブリューにミルクを合わせた、まろやかな一杯。</p>
+        </div>
+        <div class="item">
+          <div class="ph"><img src="img/matcha_latte.jpg" alt="抹茶ラテ" loading="lazy"></div>
+          <h3>抹茶ラテ<span class="price">¥350</span></h3>
+          <div class="en">MATCHA LATTE ／ ICE</div>
+          <p>厳選した抹茶とミルク。ほろ苦さとまろやかさのバランス。</p>
+        </div>
+        <div class="item">
+          <div class="ph"><img src="img/hojicha_latte.jpg" alt="ほうじ茶ラテ" loading="lazy"></div>
+          <h3>ほうじ茶ラテ<span class="price">¥350</span></h3>
+          <div class="en">HOJICHA LATTE ／ ICE</div>
+          <p>香ばしいほうじ茶の、やさしい味わい。カフェイン控えめ。</p>
+        </div>
+      </div>
+
+      <h3 class="menu-sub">期間限定</h3>
+      <div class="menu-grid">
+        <div class="item">
+          <div class="ph"><img src="img/craft_cola.jpg" alt="クラフトコーラ" loading="lazy"></div>
+          <h3>クラフトコーラ<span class="price">¥300</span></h3>
+          <div class="en">CRAFT COLA</div>
+          <p>スパイスと柑橘を効かせた自家製コーラ。</p>
+        </div>
+        <div class="item">
+          <div class="ph"><img src="img/ice_hojicha.jpg" alt="茶来未アイス ほうじ茶" loading="lazy"></div>
+          <h3>茶来未アイス ほうじ茶<span class="price">¥400</span></h3>
+          <div class="en">COLLAB WITH CHARAMI</div>
+          <p>芳醇な香りのほうじ茶アイス。</p>
+        </div>
+        <div class="item">
+          <div class="ph"><img src="img/ice_sencha.jpg" alt="茶来未アイス 煎茶" loading="lazy"></div>
+          <h3>茶来未アイス 煎茶<span class="price">¥400</span></h3>
+          <div class="en">COLLAB WITH CHARAMI</div>
+          <p>すっきりとした旨みの煎茶アイス。</p>
+        </div>
+      </div>
+      <p class="note">価格はすべて税込みです。メニューと価格は変わることがあります。最新の情報は公式アプリ・Instagramをご覧ください。</p>
+    </div>
+  </section>
+
+  <section class="info" id="info">
+    <div class="wrap">
+      <div class="eyebrow">Information</div>
+      <h2>営業案内</h2>
+      <dl>
+        <div>
+          <dt><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>場所</dt>
+          <dd>慶應義塾大学<br>湘南藤沢キャンパス内</dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>営業時間</dt>
+          <dd>11:00 – 17:00</dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>営業日</dt>
+          <dd>Instagramでお知らせ<small>臨時休業・イベント出店もこちらから</small></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="app" id="app">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <div class="eyebrow">Official App</div>
+          <h2>公式アプリ</h2>
+          <p class="lead">iPhone向けの公式アプリで、もっとお得に、もっと便利に。</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><circle cx="15" cy="9" r="1.5"/><circle cx="9" cy="15" r="1.5"/><circle cx="15" cy="15" r="1.5"/></svg>店頭のQRコードでスタンプがたまる</li>
+            <li><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>アプリ限定のクーポン</li>
+            <li><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></svg>メニュー・営業状況をいつでも確認</li>
+          </ul>
+          <p class="soon">ダウンロードのリンクは準備中です。</p>
+        </div>
+        <div class="mark"><img src="img/logo_mark.png" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="follow">
+    <div class="wrap">
+      <div class="eyebrow">Follow us</div>
+      <h2>最新情報はInstagramで</h2>
+      <p class="lead">新メニュー、営業日、イベントのお知らせを発信しています。</p>
+      <a class="cta" href="https://www.instagram.com/endores_sfc" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+        @endores_sfc をフォロー
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="img/wordmark_white.png" alt="endores">
+      <small>© endores</small>
+    </div>
+    <div class="links">
+      <a href="https://www.instagram.com/endores_sfc" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://endoresapp.web.app/support.html" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
+      <a href="https://endoresapp.web.app/privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
